@@ -1,0 +1,21 @@
+name: Teacher reminders
+
+on:
+  schedule:
+    - cron: "*/5 3-14 * * 1-6"
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write schedule
+        env:
+          SCHEDULE_CSV: ${{ secrets.SCHEDULE_CSV }}
+        run: printf '%s\n' "$SCHEDULE_CSV" > schedule.csv
+      - name: Run reminder script
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 remind.py
