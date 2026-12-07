@@ -63,7 +63,7 @@ def main():
         if not (r.get("start") or "").strip():
             continue
         until = to_minutes(r["start"]) - now_min
-          if not (2 <= until <= 8):
+        if not (2 <= until <= 8):
             continue
 
         key = f"{today}{r['start']}{r.get('room')}{r.get('batch')}{r.get('group')}"
