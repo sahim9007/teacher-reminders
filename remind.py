@@ -54,6 +54,23 @@ def load_rows():
         return []
 
 
+def build_message(r, until):
+    name = (r.get("class") or "").strip()
+    start = (r.get("start") or "").strip()
+    room = (r.get("room") or "").strip()
+    batch = (r.get("batch") or "").strip()
+    group = (r.get("group") or "").strip()
+
+    lines = [name, "Time: " + start]
+    if name.lower() != "break":
+        lines.append("Classroom: " + (room if room else "not specified"))
+        if batch:
+            lines.append("Batch: " + batch)
+        lines.append("Group: " + (group if group else "not specified"))
+    lines.append(f"Starts in {until} min.")
+    return "\n".join(lines)
+
+
 def main():
     now = datetime.now(TZ)
     today = now.strftime("%A").lower()
@@ -66,8 +83,6 @@ def main():
         msg += f"Time now: {now.strftime('%A %H:%M')}\n"
         msg += f"Classes in schedule: {len(rows)}\n"
         msg += f"Classes today: {len(todays)}"
-        if todays:
-            msg += "\nFirst: " + todays[0].get("start", "?") + " " + todays[0].get("class", "?")
         send("Test", msg)
         return
 
@@ -86,14 +101,7 @@ def main():
         if already_sent(tag):
             continue
 
-        parts = [r["class"].strip()]
-        if (r.get("room") or "").strip():
-            parts.append("Room " + r["room"].strip())
-        if (r.get("batch") or "").strip():
-            parts.append("Batch " + r["batch"].strip())
-        if (r.get("group") or "").strip():
-            parts.append("Group " + r["group"].strip())
-        send("Class soon", ", ".join(parts) + f". Starts in {until} min.", tag)
+        send("Class soon", build_message(r, until), tag)
 
 
 main()
