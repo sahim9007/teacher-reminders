@@ -1,36 +1,25 @@
 day,start,end,class,room,batch,group
 Monday,10:00,11:00,Gastro biochem,224,,2608
 Monday,11:00,12:00,Gastro biochem,224,,2607
-Monday,12:00,13:00,Endocrine biochem,224,,2504
-Monday,13:00,14:00,Endocrine biochem,224,,2504
-Monday,14:00,15:00,Microbiology,227 / 324,,2411
-Monday,15:00,16:00,Microbiology,227 / 324,,2411
-Monday,16:00,17:00,Microbiology,227 / 324,,2411
+Monday,12:00,14:00,Endocrine biochem,224,,2504
+Monday,14:00,17:00,Microbiology,227 / 324,,2411
 Monday,17:00,18:00,Intro norm organ - seminar,227,,
-Tuesday,11:00,12:00,Endocrine biochem,224,,2505
-Tuesday,12:00,13:00,Endocrine biochem,224,,2505
+Tuesday,11:00,13:00,Endocrine biochem,224,,2505
 Tuesday,13:00,14:00,Gastro biochem,224,,2606
 Tuesday,14:00,15:00,Break,,,
-Tuesday,15:00,16:00,Gastro biochem,229,,2606
-Tuesday,16:00,17:00,Gastro biochem,229,,2606
+Tuesday,15:00,17:00,Gastro biochem,229,,2606
 Wednesday,10:00,11:00,Microbiology,224,,2408
-Wednesday,11:00,12:00,Microbiology,224 / 324,,2408
-Wednesday,12:00,13:00,Microbiology,224 / 324,,2408
+Wednesday,11:00,13:00,Microbiology,224 / 324,,2408
 Wednesday,13:00,14:00,Intro norm organ - biochemistry lecture,224,,26
 Wednesday,14:00,15:00,Gastro biochem,224,,2607
-Wednesday,15:00,16:00,Gastro biochem,224,,2608
-Wednesday,16:00,17:00,Gastro biochem,224,,2608
+Wednesday,15:00,17:00,Gastro biochem,224,,2608
 Wednesday,17:00,18:00,Gastro biochem,224,,2607
 Thursday,10:00,11:00,Intro norm organ - biochemistry sem,218,,
-Thursday,11:00,12:00,Endocrine biochem,218,,2506
-Thursday,12:00,13:00,Endocrine biochem,218,,2506
+Thursday,11:00,13:00,Endocrine biochem,218,,2506
 Thursday,13:00,14:00,Microbiology lab,324,,2407
-Thursday,14:00,15:00,Microbiology,218,,2407
-Thursday,15:00,16:00,Microbiology,218,,2407
+Thursday,14:00,16:00,Microbiology,218,,2407
 Thursday,16:00,17:00,Intro norm organ - biochemistry sem,218,,
-Friday,11:00,12:00,Endocrine biochem,224,,2507
-Friday,12:00,13:00,Endocrine biochem,224,,2507
-Friday,13:00,14:00,Endocrine biochem,224,,2508
-Friday,14:00,15:00,Endocrine biochem,224,,2508
+Friday,11:00,13:00,Endocrine biochem,224,,2507
+Friday,13:00,15:00,Endocrine biochem,224,,2508
 Friday,15:00,16:00,Break,,,
 Friday,16:00,17:00,Intro norm organ - biochemistry sem,,,
