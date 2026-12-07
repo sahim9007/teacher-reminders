@@ -45,24 +45,39 @@ def to_minutes(t):
     return int(h) * 60 + int(m)
 
 
-def main():
-    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
-        send("Test", "It works! Your class reminders are connected.")
-        return
+def load_rows():
+    try:
+        with open("schedule.csv", newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    except Exception as e:
+        print("Could not read schedule:", e)
+        return []
 
+
+def main():
     now = datetime.now(TZ)
     today = now.strftime("%A").lower()
     now_min = now.hour * 60 + now.minute
+    rows = load_rows()
+    todays = [r for r in rows if (r.get("day") or "").strip().lower() == today]
 
-    with open("schedule.csv", newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        msg = "It works! Your class reminders are connected.\n"
+        msg += f"Time now: {now.strftime('%A %H:%M')}\n"
+        msg += f"Classes in schedule: {len(rows)}\n"
+        msg += f"Classes today: {len(todays)}"
+        if todays:
+            msg += "\nFirst: " + todays[0].get("start", "?") + " " + todays[0].get("class", "?")
+        send("Test", msg)
+        return
 
-    for r in rows:
-        if (r.get("day") or "").strip().lower() != today:
-            continue
+    print("Now:", now.strftime("%A %H:%M"), "| classes:", len(rows), "| today:", len(todays))
+
+    for r in todays:
         if not (r.get("start") or "").strip():
             continue
         until = to_minutes(r["start"]) - now_min
+        print("Class", r.get("start"), r.get("class"), "in", until, "min")
         if not (2 <= until <= 8):
             continue
 
